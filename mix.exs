@@ -52,7 +52,7 @@ defmodule AshOperationsGithub.MixProject do
       {:ash, "~> 3.39"},
       {:ash_operations,
        github: "lukegalea/ash_operations",
-       ref: "c9bc0820cfe473600d7b1c28e2c5f792c547c238",
+       ref: "db6a3e598735fe753fca19410eb0c777aff3e061",
        override: true},
       {:spark, "~> 2.7"},
       {:jason, "~> 1.4"},
