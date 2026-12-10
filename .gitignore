@@ -1,6 +1,8 @@
+_version/
+
+.elixir_ls/
+
 /_build/
 /deps/
 /doc/
 /priv/plts/
-/_version/
-.elixir_ls/
