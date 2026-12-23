@@ -2,4 +2,8 @@
 
 ## Unreleased
 
-- Skeleton: CI workflow, MIT LICENSE, the package scaffold. No code yet.
+- Five GitHub read operations, injected by `use AshOperationsGithub.Api`: `get_repository`, `list_branch_rules`,
+  `get_repository_ruleset`, `get_organization_ruleset` and `get_branch_protection`.
+- `AshOperationsGithub.Transport`: the HTTP client, with the token read from the application's configuration on
+  every call.
+- GitHub's REST API description vendored under `priv/vendor/github/` and pinned by sha-256.

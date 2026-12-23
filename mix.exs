@@ -13,8 +13,8 @@ defmodule AshOperationsGithub.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       description:
-        "GitHub's declared operations for AshOperations: the vendored OpenAPI spec, " <>
-          "one HTTP transport and a resource macro that injects the declarations.",
+        "Read a GitHub repository's rulesets and branch protection from an Ash resource, " <>
+          "through AshOperations.",
       package: package(),
       docs: docs(),
       dialyzer: [plt_local_path: "priv/plts", plt_core_path: "priv/plts", plt_add_apps: [:mix]]
