@@ -1,0 +1,51 @@
+{
+  "status": {
+    "stage": "early",
+    "note": "Five read operations, git only, nothing tagged."
+  },
+  "spectrum": {
+    "rung": "schema",
+    "note": "Each operation is declared and checked against a pinned copy of GitHub's API description when you compile."
+  },
+  "links": {
+    "domain_map": "https://github.com/lukegalea/ash_enterprise/blob/main/docs/DOMAIN-MAP.md",
+    "spectrum": "https://github.com/lukegalea/ash_enterprise/blob/main/docs/manifesto/08-models-observe-declarations-decide.md#the-spectrum"
+  },
+  "works_with": [
+    {
+      "package": "ash_operations",
+      "enables": "The action, the retry table, typed errors and telemetry behind each operation.",
+      "evidence": "lib/ash_operations_github/api.ex"
+    },
+    {
+      "package": "ash_compliance",
+      "enables": "Branch protection and ruleset readings collected as compliance evidence.",
+      "evidence": "lib/ash_operations_github/api.ex"
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "`use AshOperationsGithub.Api`",
+      "kind": "macro: five read operations on your resource",
+      "evidence": "lib/ash_operations_github/api.ex"
+    },
+    {
+      "name": "`AshOperationsGithub.Transport`",
+      "kind": "the HTTP client, with a runtime token",
+      "evidence": "lib/ash_operations_github/transport.ex"
+    },
+    {
+      "name": "`priv/vendor/github/openapi.json`",
+      "kind": "GitHub's API description, pinned by sha-256",
+      "evidence": "priv/vendor/github/openapi.json"
+    }
+  ],
+  "example": "test/transport_test.exs",
+  "limits": [
+    "Reads only, and only the five listed. It declares no write.",
+    "It returns GitHub's decoded answer as a map. Judging it is your code, or `ash_compliance`'s.",
+    "It handles a bearer token you supply. It does not create or refresh GitHub App tokens.",
+    "`list_branch_rules` declares no paging parameters, so it returns GitHub's first page only.",
+    "The vendored description is a fixed copy. Re-pinning it is a deliberate change."
+  ]
+}
