@@ -43,7 +43,7 @@
   "example": "test/transport_test.exs",
   "limits": [
     "Reads only, and only the five listed. It declares no write.",
-    "It returns GitHub's decoded answer as a map. Judging it is your code, or `ash_compliance`'s.",
+    "It returns GitHub's decoded JSON answer as it is. Judging it is your code, or `ash_compliance`'s.",
     "It handles a bearer token you supply. It does not create or refresh GitHub App tokens.",
     "`list_branch_rules` declares no paging parameters, so it returns GitHub's first page only.",
     "The vendored description is a fixed copy. Re-pinning it is a deliberate change."
