@@ -2,9 +2,9 @@
 
 <!-- package-card:overview:start -->
 
-Read a GitHub repository's rulesets and branch protection from an Ash resource, through AshOperations.
+Read a GitHub repository's rulesets, branch protection, issues, pull requests and checks from an Ash resource, through AshOperations.
 
-- **Status:** early. Five read operations, git only, nothing tagged.
+- **Status:** early. Five read operations, and eleven more on request; git only, nothing tagged.
 - **On the [spectrum](https://github.com/lukegalea/ash_enterprise/blob/main/docs/manifesto/08-models-observe-declarations-decide.md#the-spectrum):** a schema or a type. Each operation is declared and checked against a pinned copy of GitHub's API description when you compile.
 - **Where it fits:** [the domain map](https://github.com/lukegalea/ash_enterprise/blob/main/docs/DOMAIN-MAP.md).
 
@@ -58,6 +58,20 @@ Without a token the call fails with reason `:not_configured` and nothing is sent
 | `get_organization_ruleset` | One organisation ruleset, for its bypass actors |
 | `get_branch_protection` | A branch's classic branch protection (`404` means there is none) |
 
+Add `work: true` to the `use` line for eleven more, over issues, pull requests and checks:
+
+| Operation | What it reads |
+|---|---|
+| `list_issues`, `get_issue` | Issues. The list has pull requests too: those entries have a `"pull_request"` key |
+| `list_issue_comments`, `list_issue_events` | An issue's comments, and what happened to it |
+| `list_labels` | A repository's labels |
+| `list_pull_requests`, `get_pull_request` | Pull requests |
+| `list_pull_request_reviews`, `list_pull_request_review_comments` | A pull request's reviews, and the comments on its lines |
+| `list_check_runs_for_ref`, `get_combined_status_for_ref` | A commit's check runs, and its older commit statuses |
+
+The lists take `per_page` (at most 100) and `page`. Ask for the next page until one comes back with fewer
+than `per_page` entries.
+
 ## Installation
 
 Not on Hex, and there is no tagged release. As a git dependency:
@@ -90,7 +104,7 @@ If your application declares `ash_operations` itself, put `override: true` on yo
 
 | Surface | Kind |
 |---|---|
-| [`use AshOperationsGithub.Api`](lib/ash_operations_github/api.ex) | macro: five read operations on your resource |
+| [`use AshOperationsGithub.Api`](lib/ash_operations_github/api.ex) | macro: five read operations on your resource, eleven more with `work: true` |
 | [`AshOperationsGithub.Transport`](lib/ash_operations_github/transport.ex) | the HTTP client, with a runtime token |
 | [`priv/vendor/github/openapi.json`](priv/vendor/github/openapi.json) | GitHub's API description, pinned by sha-256 |
 
@@ -108,10 +122,10 @@ A worked example that CI runs: [`test/transport_test.exs`](test/transport_test.e
 
 <!-- package-card:limits:start -->
 
-- Reads only, and only the five listed. It declares no write.
+- Reads only, and only the ones listed. It declares no write.
 - It returns GitHub's decoded JSON answer as it is. Judging it is your code, or `ash_compliance`'s.
 - It handles a bearer token you supply. It does not create or refresh GitHub App tokens.
-- `list_branch_rules` declares no paging parameters, so it returns GitHub's first page only.
+- `list_branch_rules` declares no paging parameters, so it returns GitHub's first page only. The issue, pull request and check lists do, but `Link` headers are not returned.
 - The vendored description is a fixed copy. Re-pinning it is a deliberate change.
 
 <!-- package-card:limits:end -->

@@ -13,8 +13,8 @@ defmodule AshOperationsGithub.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       description:
-        "Read a GitHub repository's rulesets and branch protection from an Ash resource, " <>
-          "through AshOperations.",
+        "Read a GitHub repository's rulesets, branch protection, issues, pull requests and " <>
+          "checks from an Ash resource, through AshOperations.",
       package: package(),
       docs: docs(),
       dialyzer: [plt_local_path: "priv/plts", plt_core_path: "priv/plts", plt_add_apps: [:mix]]
