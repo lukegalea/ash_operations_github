@@ -4,5 +4,6 @@ defmodule AshOperationsGithub.Test.Domain do
 
   resources do
     resource AshOperationsGithub.Test.Api
+    resource AshOperationsGithub.Test.SettingsApi
   end
 end

@@ -10,5 +10,5 @@ defmodule AshOperationsGithub.Test.Api do
     require_primary_key? false
   end
 
-  use AshOperationsGithub.Api, transport: AshOperationsGithub.Transport
+  use AshOperationsGithub.Api, transport: AshOperationsGithub.Transport, work: true
 end

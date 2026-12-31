@@ -1,7 +1,7 @@
 {
   "status": {
     "stage": "early",
-    "note": "Five read operations, git only, nothing tagged."
+    "note": "Five read operations, and eleven more on request; git only, nothing tagged."
   },
   "spectrum": {
     "rung": "schema",
@@ -26,7 +26,7 @@
   "surfaces": [
     {
       "name": "`use AshOperationsGithub.Api`",
-      "kind": "macro: five read operations on your resource",
+      "kind": "macro: five read operations on your resource, eleven more with `work: true`",
       "evidence": "lib/ash_operations_github/api.ex"
     },
     {
@@ -42,10 +42,10 @@
   ],
   "example": "test/transport_test.exs",
   "limits": [
-    "Reads only, and only the five listed. It declares no write.",
+    "Reads only, and only the ones listed. It declares no write.",
     "It returns GitHub's decoded JSON answer as it is. Judging it is your code, or `ash_compliance`'s.",
     "It handles a bearer token you supply. It does not create or refresh GitHub App tokens.",
-    "`list_branch_rules` declares no paging parameters, so it returns GitHub's first page only.",
+    "`list_branch_rules` declares no paging parameters, so it returns GitHub's first page only. The issue, pull request and check lists do, but `Link` headers are not returned.",
     "The vendored description is a fixed copy. Re-pinning it is a deliberate change."
   ]
 }
