@@ -12,9 +12,10 @@ defmodule AshOperationsGithub.WorkOperationsTest do
 
   @settings ~w(get_branch_protection get_organization_ruleset get_repository
                get_repository_ruleset list_branch_rules)a
-  @work ~w(get_combined_status_for_ref get_issue get_pull_request list_check_runs_for_ref
+  @work ~w(get_branch get_combined_status_for_ref get_issue get_pull_request list_check_runs_for_ref
            list_issue_comments list_issue_events list_issues list_labels
-           list_pull_request_review_comments list_pull_request_reviews list_pull_requests)a
+           list_pull_request_files list_pull_request_review_comments list_pull_request_reviews
+           list_pull_requests)a
 
   setup do
     previous = Application.get_env(:ash_operations_github, Transport)
@@ -133,6 +134,19 @@ defmodule AshOperationsGithub.WorkOperationsTest do
   test "a branch name with a slash stays one path segment" do
     assert {:ok, []} = call(:list_check_runs_for_ref, %{ref: "feat/reads"})
     assert_received {:sent, "GET", "/repos/example-org/site/commits/feat%2Freads/check-runs", _}
+  end
+
+  test "a pull request's files are read a page at a time" do
+    assert {:ok, []} = call(:list_pull_request_files, %{pull_number: 7, per_page: 100, page: 2})
+    assert_received {:sent, "GET", "/repos/example-org/site/pulls/7/files", query}
+    assert query == %{"per_page" => "100", "page" => "2"}
+    assert {:error, _} = call(:list_pull_request_files, %{pull_number: 7, per_page: 101})
+    refute_received {:sent, _, _, _}
+  end
+
+  test "a branch is read by its name, not its protection settings" do
+    assert {:ok, _} = call(:get_branch, %{branch: "release/1"})
+    assert_received {:sent, "GET", "/repos/example-org/site/branches/release%2F1", _}
   end
 
   test "a value GitHub does not list, or a page over its limit, is refused before sending" do

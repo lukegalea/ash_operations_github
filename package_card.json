@@ -1,7 +1,7 @@
 {
   "status": {
     "stage": "early",
-    "note": "Five read operations, and eleven more on request; git only, nothing tagged."
+    "note": "Five read operations, and thirteen more on request; git only, nothing tagged."
   },
   "spectrum": {
     "rung": "schema",
@@ -26,7 +26,7 @@
   "surfaces": [
     {
       "name": "`use AshOperationsGithub.Api`",
-      "kind": "macro: five read operations on your resource, eleven more with `work: true`",
+      "kind": "macro: five read operations on your resource, thirteen more with `work: true`",
       "evidence": "lib/ash_operations_github/api.ex"
     },
     {

@@ -4,7 +4,7 @@
 
 Read a GitHub repository's rulesets, branch protection, issues, pull requests and checks from an Ash resource, through AshOperations.
 
-- **Status:** early. Five read operations, and eleven more on request; git only, nothing tagged.
+- **Status:** early. Five read operations, and thirteen more on request; git only, nothing tagged.
 - **On the [spectrum](https://github.com/lukegalea/ash_enterprise/blob/main/docs/manifesto/08-models-observe-declarations-decide.md#the-spectrum):** a schema or a type. Each operation is declared and checked against a pinned copy of GitHub's API description when you compile.
 - **Where it fits:** [the domain map](https://github.com/lukegalea/ash_enterprise/blob/main/docs/DOMAIN-MAP.md).
 
@@ -58,7 +58,7 @@ Without a token the call fails with reason `:not_configured` and nothing is sent
 | `get_organization_ruleset` | One organisation ruleset, for its bypass actors |
 | `get_branch_protection` | A branch's classic branch protection (`404` means there is none) |
 
-Add `work: true` to the `use` line for eleven more, over issues, pull requests and checks:
+Add `work: true` to the `use` line for thirteen more, over issues, pull requests and checks:
 
 | Operation | What it reads |
 |---|---|
@@ -66,7 +66,9 @@ Add `work: true` to the `use` line for eleven more, over issues, pull requests a
 | `list_issue_comments`, `list_issue_events` | An issue's comments, and what happened to it |
 | `list_labels` | A repository's labels |
 | `list_pull_requests`, `get_pull_request` | Pull requests |
+| `list_pull_request_files` | The files a pull request changes. GitHub lists at most 3,000: compare with the pull request's `changed_files` |
 | `list_pull_request_reviews`, `list_pull_request_review_comments` | A pull request's reviews, and the comments on its lines |
+| `get_branch` | One branch: its head, and the checks it requires, without administration access |
 | `list_check_runs_for_ref`, `get_combined_status_for_ref` | A commit's check runs, and its older commit statuses |
 
 The lists take `per_page` (at most 100) and `page`. Ask for the next page until one comes back with fewer
@@ -104,7 +106,7 @@ If your application declares `ash_operations` itself, put `override: true` on yo
 
 | Surface | Kind |
 |---|---|
-| [`use AshOperationsGithub.Api`](lib/ash_operations_github/api.ex) | macro: five read operations on your resource, eleven more with `work: true` |
+| [`use AshOperationsGithub.Api`](lib/ash_operations_github/api.ex) | macro: five read operations on your resource, thirteen more with `work: true` |
 | [`AshOperationsGithub.Transport`](lib/ash_operations_github/transport.ex) | the HTTP client, with a runtime token |
 | [`priv/vendor/github/openapi.json`](priv/vendor/github/openapi.json) | GitHub's API description, pinned by sha-256 |
 
