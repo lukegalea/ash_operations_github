@@ -45,8 +45,10 @@ defmodule AshOperationsGithub.Api do
   | `list_labels` | A repository's labels |
   | `list_pull_requests` | Pull requests |
   | `get_pull_request` | One pull request |
+  | `list_pull_request_files` | The files a pull request changes: at most 3,000, whatever the page |
   | `list_pull_request_reviews` | The reviews of a pull request |
   | `list_pull_request_review_comments` | The comments on a pull request's lines |
+  | `get_branch` | One branch: its head, and the checks it requires, without administration access |
   | `list_check_runs_for_ref` | The check runs of a commit, branch or tag |
   | `get_combined_status_for_ref` | The older commit statuses, combined |
 
@@ -197,6 +199,17 @@ defmodule AshOperationsGithub.Api do
         param :pull_number, :integer, in: :path
       end
 
+      operation :list_pull_request_files,
+                :get,
+                "/repos/{owner}/{repo}/pulls/{pull_number}/files" do
+        description "The files a pull request changes; GitHub lists at most 3,000."
+        param :owner, :string, in: :path
+        param :repo, :string, in: :path
+        param :pull_number, :integer, in: :path
+        param :per_page, :integer, constraints: [min: 1, max: 100]
+        param :page, :integer, constraints: [min: 1]
+      end
+
       operation :list_pull_request_reviews,
                 :get,
                 "/repos/{owner}/{repo}/pulls/{pull_number}/reviews" do
@@ -220,6 +233,13 @@ defmodule AshOperationsGithub.Api do
         param :since, :utc_datetime
         param :per_page, :integer, constraints: [min: 1, max: 100]
         param :page, :integer, constraints: [min: 1]
+      end
+
+      operation :get_branch, :get, "/repos/{owner}/{repo}/branches/{branch}" do
+        description "One branch: its head commit and the checks its protection requires."
+        param :owner, :string, in: :path
+        param :repo, :string, in: :path
+        param :branch, :string, in: :path
       end
 
       operation :list_check_runs_for_ref,
